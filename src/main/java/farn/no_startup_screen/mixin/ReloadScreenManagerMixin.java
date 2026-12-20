@@ -29,8 +29,11 @@ public class ReloadScreenManagerMixin {
     }
 
     @WrapOperation(method="open", at = @At(value = "INVOKE", target = "Lnet/modificationstation/stationapi/api/tick/TickScheduler;immediate(Ljava/lang/Runnable;)V"))
-    private static void cancelReloadScreen(TickScheduler instance, Runnable command, Operation<Void> original) {
-        thread = Optional.of(NoStartUpScreen.runReloadThread());
+    private static void cancelReloadScreen(TickScheduler scheduler, Runnable command, Operation<Void> original) {
+        if(NoStartUpScreen.CONFIG.disableOnlyOnStartUP)
+            original.call(scheduler, command);
+        else
+            thread = Optional.of(NoStartUpScreen.runReloadThread());
     }
 
     @WrapMethod(method="isReloadStarted")

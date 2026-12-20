@@ -12,6 +12,11 @@
   "mixins": [
     "no_startup_screen.mixins.json"
   ],
+  "entrypoints": {
+    "gcapi3": [
+      "farn.no_startup_screen.NoStartUpScreen"
+    ]
+  },
   "icon": "farn/no_startup_screen/icon.png",
   "depends": {
     "stationapi": "*"
