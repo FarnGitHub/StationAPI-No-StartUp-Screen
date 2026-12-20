@@ -7,6 +7,7 @@ import farn.no_startup_screen.NoStartUpScreen;
 import net.modificationstation.stationapi.api.client.resource.ReloadScreenManager;
 import net.modificationstation.stationapi.api.tick.TickScheduler;
 import org.jetbrains.annotations.NotNull;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,11 +19,11 @@ import java.util.Optional;
 @Mixin(ReloadScreenManager.class)
 public class ReloadScreenManagerMixin {
 
-    @SuppressWarnings("all")
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     @Shadow
     private static @NotNull Optional<Thread> thread;
 
-    @Inject(method="openEarly()V", at = @At(value = "FIELD", target = "Lnet/modificationstation/stationapi/api/client/resource/ReloadScreenManager;currentReload:Ljava/util/Optional;", shift = At.Shift.AFTER), cancellable = true)
+    @Inject(method="openEarly()V", at = @At(value = "FIELD", target = "Lnet/modificationstation/stationapi/api/client/resource/ReloadScreenManager;currentReload:Ljava/util/Optional;", shift = At.Shift.AFTER, opcode = Opcodes.PUTSTATIC), cancellable = true)
     private static void cancelStartUpScreenThread(CallbackInfo ci) {
         thread = Optional.of(NoStartUpScreen.runReloadThread());
         ci.cancel();
