@@ -15,6 +15,9 @@
   "entrypoints": {
     "gcapi3": [
       "farn.no_startup_screen.NoStartUpScreen"
+    ],
+    "stationapi:event_bus": [
+      "farn.no_startup_screen.reload_fixer.ReloadFixer"
     ]
   },
   "icon": "farn/no_startup_screen/icon.png",

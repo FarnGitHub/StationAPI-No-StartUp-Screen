@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import farn.no_startup_screen.NoStartUpScreen;
 import net.modificationstation.stationapi.api.client.resource.ReloadScreenManager;
+import net.modificationstation.stationapi.api.resource.ResourceReload;
 import net.modificationstation.stationapi.api.tick.TickScheduler;
 import org.jetbrains.annotations.NotNull;
 import org.objectweb.asm.Opcodes;
@@ -16,12 +17,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Optional;
 
+@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 @Mixin(ReloadScreenManager.class)
 public class ReloadScreenManagerMixin {
 
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     @Shadow
     private static @NotNull Optional<Thread> thread;
+
+    @Shadow
+    private static @NotNull Optional<ResourceReload> currentReload;
 
     @Inject(method="openEarly()V", at = @At(value = "FIELD", target = "Lnet/modificationstation/stationapi/api/client/resource/ReloadScreenManager;currentReload:Ljava/util/Optional;", shift = At.Shift.AFTER, opcode = Opcodes.PUTSTATIC), cancellable = true)
     private static void cancelStartUpScreenThread(CallbackInfo ci) {
@@ -39,6 +43,6 @@ public class ReloadScreenManagerMixin {
 
     @WrapMethod(method="isReloadStarted")
     private static boolean preventFreezing(Operation<Boolean> original) {
-        return true;
+        return currentReload.isPresent();
     }
 }

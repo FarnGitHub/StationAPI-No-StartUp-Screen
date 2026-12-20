@@ -6,7 +6,9 @@
   "client": [
     "ReloadScreenManagerMixin",
     "ReloadScreenManagerAccessor",
-    "ReloadScreenMixin"
+    "ReloadScreenMixin",
+    "reload_fix.AssetsReloadImplMixin",
+    "reload_fix.TextureManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -4,6 +4,6 @@ import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
 
 public class Config {
 
-    @ConfigEntry(name="Disable only on start up")
+    @ConfigEntry(name="Disable Reload Screen on start up only")
     public Boolean disableOnlyOnStartUP = false;
 }

@@ -3,6 +3,7 @@ plugins {
     id 'fabric-loom' version '1.17.12'
     id 'babric-loom-extension' version '1.16.1'
     id "com.modrinth.minotaur" version "2.+"
+    id 'org.jetbrains.kotlin.jvm'
 }
 
 version = property("mod_version")
@@ -120,6 +121,7 @@ dependencies {
             transitive = false
         }
     }
+    testImplementation 'org.jetbrains.kotlin:kotlin-test'
 }
 
 processResources {

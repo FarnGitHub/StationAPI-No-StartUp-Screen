@@ -2,7 +2,9 @@ package farn.no_startup_screen;
 
 import farn.no_startup_screen.config.Config;
 import farn.no_startup_screen.mixin.ReloadScreenManagerAccessor;
+import net.fabricmc.loader.api.FabricLoader;
 import net.glasslauncher.mods.gcapi3.api.ConfigRoot;
+import net.minecraft.client.Minecraft;
 import net.modificationstation.stationapi.api.client.resource.ReloadScreenManager;
 import net.modificationstation.stationapi.api.tick.TickScheduler;
 
@@ -14,9 +16,7 @@ public class NoStartUpScreen {
         Thread thread = new Thread(() -> {
             //noinspection StatementWithEmptyBody
             while(!ReloadScreenManager.isReloadComplete());
-            TickScheduler.CLIENT_RENDER_START.distributed(
-                ReloadScreenManagerAccessor::noStarUpScreen_onFinish
-            );
+            TickScheduler.CLIENT_RENDER_START.distributed(ReloadScreenManagerAccessor::noStarUpScreen_onFinish);
         });
         thread.start();
         return thread;
