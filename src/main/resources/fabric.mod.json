@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "no_startup_screen",
   "version": "${version}",
-  "name": "No Start Up Screen",
-  "description": "Remove StationAPI's Startup Screen due to game crashing issue",
+  "name": "No Reload Screen",
+  "description": "Remove StationAPI's Reload Screen",
   "authors": [
     "farnfarn02"
   ],

@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_17",
   "client": [
     "ReloadScreenManagerMixin",
-    "ReloadScreenManagerAccessor"
+    "ReloadScreenManagerAccessor",
+    "reload_on_escape.TexturePackScreenMixin",
+    "reload_on_escape.GlassConfigScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

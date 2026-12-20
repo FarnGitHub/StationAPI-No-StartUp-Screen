@@ -7,10 +7,8 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(ReloadScreenManager.class)
 public interface ReloadScreenManagerAccessor {
 
-    /* onFinished called when on Title's Screen */
     @Invoker("onFinish")
-    static void finishedReload() {
+    static void noStarUpScreen_onFinish() {
         throw new AssertionError();
     }
-
 }
