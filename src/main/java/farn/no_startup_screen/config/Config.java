@@ -7,6 +7,6 @@ public class Config {
     @ConfigEntry(name="Disable Reload Screen on start up only")
     public Boolean disableOnlyOnStartUP = false;
 
-    @ConfigEntry(name="StationAPI reload before vanilla reload")
+    @ConfigEntry(name="vanilla reload after StationAPI finished it reload")
     public Boolean fixStationApiReload = true;
 }
