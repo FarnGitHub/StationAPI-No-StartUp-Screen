@@ -1,5 +1,6 @@
 package farn.no_startup_screen.reload_fixer;
 
+import farn.no_startup_screen.NoStartUpScreen;
 import net.fabricmc.loader.api.FabricLoader;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.mine_diver.unsafeevents.listener.ListenerPriority;
@@ -19,7 +20,7 @@ public class ReloadFixer implements SynchronousResourceReloader {
     }
 
     public static boolean doStationApiReload() {
-        if (!ReloadScreenManager.isReloadStarted()) {
+        if (NoStartUpScreen.CONFIG.fixStationApiReload && !ReloadScreenManager.isReloadStarted()) {
             StationAPI.EVENT_BUS.post(AssetsReloadEvent.builder().build());
             return true;
         }
@@ -28,7 +29,8 @@ public class ReloadFixer implements SynchronousResourceReloader {
 
     @Override
     public void reload(ResourceManager manager) {
-        //noinspection deprecation
-        ((Minecraft) FabricLoader.getInstance().getGameInstance()).textureManager.reload();
+        if(NoStartUpScreen.CONFIG.fixStationApiReload)
+            //noinspection deprecation
+            ((Minecraft) FabricLoader.getInstance().getGameInstance()).textureManager.reload();
     }
 }
