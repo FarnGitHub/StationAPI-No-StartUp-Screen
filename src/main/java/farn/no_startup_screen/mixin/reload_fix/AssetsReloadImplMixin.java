@@ -12,8 +12,6 @@ public class AssetsReloadImplMixin {
 
     @WrapMethod(method = "reload")
     private static void noStartUpScreen_cancelReload(TexturePackLoadedEvent.After event, Operation<Void> original) {
-        if(!NoStartUpScreen.CONFIG.fixStationApiReload) {
-            original.call(event);
-        }
+        if(!NoStartUpScreen.CONFIG.fixStationApiReload) original.call(event);
     }
 }

@@ -1,4 +1,4 @@
-package farn.no_startup_screen.mixin;
+package farn.no_startup_screen.mixin.reload_fix;
 
 import net.minecraft.client.gui.screen.Screen;
 import org.spongepowered.asm.mixin.Mixin;

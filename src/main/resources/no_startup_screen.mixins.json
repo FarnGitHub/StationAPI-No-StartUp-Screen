@@ -5,8 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "client": [
     "ReloadScreenManagerMixin",
-    "ReloadScreenManagerAccessor",
-    "ReloadScreenMixin",
+    "reload_fix.ReloadScreenMixin",
     "reload_fix.AssetsReloadImplMixin",
     "reload_fix.TextureManagerMixin"
   ],

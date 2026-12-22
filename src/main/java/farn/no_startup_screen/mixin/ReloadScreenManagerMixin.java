@@ -27,22 +27,37 @@ public class ReloadScreenManagerMixin {
     @Shadow
     private static @NotNull Optional<ResourceReload> currentReload;
 
+    @Shadow
+    static void onFinish() {
+        throw new UnsupportedOperationException("Implemented via mixin");
+    }
+
     @Inject(method="openEarly()V", at = @At(value = "FIELD", target = "Lnet/modificationstation/stationapi/api/client/resource/ReloadScreenManager;currentReload:Ljava/util/Optional;", shift = At.Shift.AFTER, opcode = Opcodes.PUTSTATIC), cancellable = true)
-    private static void cancelStartUpScreenThread(CallbackInfo ci) {
-        thread = Optional.of(NoStartUpScreen.runReloadThread());
-        ci.cancel();
+    private static void noStartUpScreen_openEarly(CallbackInfo ci) {
+        switch (NoStartUpScreen.CONFIG.reloadScreenType) {
+            case DISABLE_ALL_THE_TIME, DISABLE_ON_STARTUP_ONLY: {
+                thread = NoStartUpScreen.doReload(ReloadScreenManagerMixin::onFinish);
+                ci.cancel();
+                break;
+            }
+        }
     }
 
     @WrapOperation(method="open", at = @At(value = "INVOKE", target = "Lnet/modificationstation/stationapi/api/tick/TickScheduler;immediate(Ljava/lang/Runnable;)V"))
-    private static void cancelReloadScreen(TickScheduler scheduler, Runnable command, Operation<Void> original) {
-        if(NoStartUpScreen.CONFIG.disableOnlyOnStartUP)
-            original.call(scheduler, command);
-        else
-            thread = Optional.of(NoStartUpScreen.runReloadThread());
+    private static void noStartUpScreen_open(TickScheduler scheduler, Runnable command, Operation<Void> original) {
+        switch (NoStartUpScreen.CONFIG.reloadScreenType) {
+            case DISABLE_ALL_THE_TIME, ENABLED_ON_STARTUP_ONLY: {
+                thread = NoStartUpScreen.doReload(ReloadScreenManagerMixin::onFinish);
+                break;
+            }
+            default:
+                original.call(scheduler, command);
+        }
+
     }
 
     @WrapMethod(method="isReloadStarted")
-    private static boolean preventFreezing(Operation<Boolean> original) {
+    private static boolean noStartUpScreen_preventFreezing(Operation<Boolean> original) {
         return currentReload.isPresent();
     }
 }

@@ -4,9 +4,9 @@ import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
 
 public class Config {
 
-    @ConfigEntry(name="Disable Reload Screen on start up only")
-    public Boolean disableOnlyOnStartUP = false;
+    @ConfigEntry(name="Disable Type", description = "When to disabled reload screen")
+    public ReloadScreenType reloadScreenType = ReloadScreenType.DISABLE_ALL_THE_TIME;
 
-    @ConfigEntry(name="vanilla reload after StationAPI finished it reload")
+    @ConfigEntry(name="Fix reloading order", description = "Make vanilla reload after StationAPI finished it own reload")
     public Boolean fixStationApiReload = true;
 }
