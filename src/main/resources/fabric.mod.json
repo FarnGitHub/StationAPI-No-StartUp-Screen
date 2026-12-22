@@ -15,9 +15,6 @@
   "entrypoints": {
     "gcapi3": [
       "farn.no_startup_screen.NoStartUpScreen"
-    ],
-    "gcapi3:factory_provider": [
-      "farn.no_startup_screen.config.ConfigFactory"
     ]
   },
   "icon": "farn/no_startup_screen/icon.png",

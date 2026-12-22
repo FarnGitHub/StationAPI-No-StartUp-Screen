@@ -11,7 +11,7 @@ import net.modificationstation.stationapi.api.resource.SynchronousResourceReload
 
 public class ReloadFixer implements SynchronousResourceReloader {
 
-    public static boolean doStationApiReload() {
+    public static boolean doAssetsReload() {
         if (NoStartUpScreen.CONFIG.fixStationApiReload && !ReloadScreenManager.isReloadStarted()) {
             StationAPI.EVENT_BUS.post(AssetsReloadEvent.builder().build());
             return true;

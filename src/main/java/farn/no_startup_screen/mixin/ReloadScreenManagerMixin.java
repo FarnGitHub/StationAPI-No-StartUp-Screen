@@ -34,24 +34,18 @@ public class ReloadScreenManagerMixin {
 
     @Inject(method="openEarly()V", at = @At(value = "FIELD", target = "Lnet/modificationstation/stationapi/api/client/resource/ReloadScreenManager;currentReload:Ljava/util/Optional;", shift = At.Shift.AFTER, opcode = Opcodes.PUTSTATIC), cancellable = true)
     private static void noStartUpScreen_openEarly(CallbackInfo ci) {
-        switch (NoStartUpScreen.CONFIG.reloadScreenType) {
-            case DISABLE_ALL_THE_TIME, DISABLE_ON_STARTUP_ONLY: {
-                thread = NoStartUpScreen.doReload(ReloadScreenManagerMixin::onFinish);
-                ci.cancel();
-                break;
-            }
+        if(NoStartUpScreen.CONFIG.disableStartupScreen) {
+            thread = NoStartUpScreen.doReload(ReloadScreenManagerMixin::onFinish);
+            ci.cancel();
         }
     }
 
     @WrapOperation(method="open", at = @At(value = "INVOKE", target = "Lnet/modificationstation/stationapi/api/tick/TickScheduler;immediate(Ljava/lang/Runnable;)V"))
     private static void noStartUpScreen_open(TickScheduler scheduler, Runnable command, Operation<Void> original) {
-        switch (NoStartUpScreen.CONFIG.reloadScreenType) {
-            case DISABLE_ALL_THE_TIME, ENABLED_ON_STARTUP_ONLY: {
-                thread = NoStartUpScreen.doReload(ReloadScreenManagerMixin::onFinish);
-                break;
-            }
-            default:
-                original.call(scheduler, command);
+        if(NoStartUpScreen.CONFIG.disableReloadScreen) {
+            thread = NoStartUpScreen.doReload(ReloadScreenManagerMixin::onFinish);
+        } else {
+            original.call(scheduler, command);
         }
 
     }

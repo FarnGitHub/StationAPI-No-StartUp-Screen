@@ -12,7 +12,7 @@ public class TextureManagerMixin {
 
     @Inject(method="reload", at = @At("HEAD"), cancellable = true)
     public void noStartUpScreen_fixReload(CallbackInfo ci) {
-        if(ReloadFixer.doStationApiReload()) ci.cancel();
+        if(ReloadFixer.doAssetsReload()) ci.cancel();
     }
 
 }
